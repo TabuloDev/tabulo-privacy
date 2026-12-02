@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Politique de confidentialité — Tabulo</title>
+  <meta name="description" content="Politique de confidentialité officielle de l'application Android Tabulo : entraînement aux automatismes mathématiques, stockage exclusivement local, sans publicité ni traceur.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tabulodev.github.io/tabulo-privacy/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Politique de confidentialité — Tabulo">
+  <meta property="og:description" content="Application éducative gratuite fonctionnant 100 % hors connexion, avec stockage exclusivement local et sans publicité ni traceur.">
+  <meta property="og:url" content="https://tabulodev.github.io/tabulo-privacy/">
+  <style>
+    :root {
+      --bg-page: #F8F7F2;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F1F5F3;
+      --brand-primary: #206A5D;
+      --brand-primary-dark: #164C42;
+      --brand-tint: #E7F2EF;
+      --text-main: #0F172A;
+      --text-body: #334155;
+      --text-muted: #475569;
+      --border-soft: #DCE3DF;
+      --focus-ring: #0B57D0;
+      --radius-lg: 16px;
+      --radius-md: 10px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 100%;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--text-body);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--brand-primary-dark);
+      text-underline-offset: 3px;
+    }
+
+    a:hover {
+      color: var(--brand-primary);
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 100;
+      background-color: var(--brand-primary-dark);
+      color: #FFFFFF;
+      padding: 0.75rem 1.25rem;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 0 0 8px 0;
+    }
+
+    .skip-link:focus {
+      left: 0.75rem;
+      top: 0.75rem;
+      border-radius: 8px;
+    }
+
+    .page-shell {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 3.5rem;
+    }
+
+    .document-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 2.25rem 2rem;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+    }
+
+    .doc-header {
+      border-bottom: 2px solid var(--border-soft);
+      padding-bottom: 1.5rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .brand-badge {
+      display: inline-block;
+      background-color: var(--brand-tint);
+      color: var(--brand-primary-dark);
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      margin: 0 0 0.5rem;
+      color: var(--text-main);
+      font-size: clamp(1.75rem, 3.5vw, 2.25rem);
+      line-height: 1.2;
+      font-weight: 800;
+    }
+
+    .doc-meta {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .summary-box {
+      background-color: var(--bg-subtle);
+      border-left: 4px solid var(--brand-primary);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .summary-box strong {
+      color: var(--text-main);
+    }
+
+    .toc {
+      margin-bottom: 2rem;
+      padding: 1rem 1.25rem;
+      background-color: #FAFBF9;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+    }
+
+    .toc-title {
+      margin: 0 0 0.65rem;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .toc-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 0.35rem 1rem;
+    }
+
+    .toc-list a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0.25rem 0;
+      font-size: 0.94rem;
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    .toc-list a:hover {
+      text-decoration: underline;
+    }
+
+    main section {
+      margin-top: 2rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid #EEF2F0;
+    }
+
+    main section:first-of-type {
+      margin-top: 0;
+      padding-top: 0;
+      border-top: none;
+    }
+
+    h2 {
+      margin: 0 0 0.85rem;
+      color: var(--text-main);
+      font-size: 1.25rem;
+      line-height: 1.35;
+      font-weight: 700;
+    }
+
+    p {
+      margin: 0 0 0.85rem;
+    }
+
+    ul {
+      margin: 0.25rem 0 1rem;
+      padding-left: 1.35rem;
+    }
+
+    li {
+      margin-bottom: 0.45rem;
+    }
+
+    .info-list {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .info-list li {
+      padding: 0.35rem 0;
+    }
+
+    .email-chip {
+      display: inline-block;
+      background-color: var(--brand-tint);
+      color: var(--brand-primary-dark);
+      font-weight: 700;
+      padding: 0.15rem 0.55rem;
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.95em;
+    }
+
+    .doc-footer {
+      margin-top: 2.5rem;
+      padding-top: 1.25rem;
+      border-top: 2px solid var(--border-soft);
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .doc-footer p {
+      margin-bottom: 0.35rem;
+    }
+
+    @media (max-width: 640px) {
+      .page-shell {
+        padding: 1rem 0.75rem 2.25rem;
+      }
+
+      .document-card {
+        padding: 1.35rem 1.1rem;
+        border-radius: 12px;
+      }
+
+      .toc-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      body {
+        background-color: #FFFFFF;
+        color: #000000;
+      }
+
+      .skip-link,
+      .toc {
+        display: none;
+      }
+
+      .page-shell {
+        max-width: none;
+        padding: 0;
+      }
+
+      .document-card {
+        border: none;
+        box-shadow: none;
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Aller au contenu principal</a>
+
+  <div class="page-shell">
+    <div class="document-card">
+      <header class="doc-header">
+        <span class="brand-badge">Tabulo</span>
+        <h1>Politique de confidentialité</h1>
+        <p class="doc-meta">
+          Dernière mise à jour : 2 décembre 2026 — Version 1.0 (Application Android 1.0.0)
+        </p>
+      </header>
+
+      <div class="summary-box" role="region" aria-label="Résumé">
+        <strong>En résumé :</strong> Tabulo fonctionne <strong>100&nbsp;% hors connexion</strong>. Toutes les données
+        d’entraînement restent stockées <strong>exclusivement sur votre appareil</strong>. L’application ne collecte,
+        ne transmet et ne partage aucune donnée personnelle, et ne contient ni publicité ni traceur.
+      </div>
+
+      <nav class="toc" aria-label="Sommaire">
+        <p class="toc-title">Sommaire</p>
+        <ul class="toc-list">
+          <li><a href="#identification">1. Application et développeur</a></li>
+          <li><a href="#public-enfants">2. Public concerné et cadre parental</a></li>
+          <li><a href="#donnees-locales">3. Données enregistrées localement</a></li>
+          <li><a href="#absence-collecte">4. Absence de collecte dans l’application</a></li>
+          <li><a href="#sauvegardes">5. Sauvegardes et transferts Android</a></li>
+          <li><a href="#hebergement-page">6. Hébergement GitHub Pages du site</a></li>
+          <li><a href="#contact">7. Prise de contact volontaire par e-mail</a></li>
+          <li><a href="#suppression">8. Conservation et suppression</a></li>
+          <li><a href="#droits">9. RGPD et droits des personnes</a></li>
+          <li><a href="#modifications">10. Modifications de cette politique</a></li>
+          <li><a href="#mentions-hebergement">11. Mentions d’hébergement</a></li>
+        </ul>
+      </nav>
+
+      <main id="main-content" tabindex="-1">
+        <section id="identification" aria-labelledby="h-identification">
+          <h2 id="h-identification">1. Identification de l’application et du développeur</h2>
+          <ul class="info-list">
+            <li>
+              <strong>Application :</strong> Tabulo — Entraînement aux automatismes mathématiques
+              (tables de multiplication de 0 à 10), application Android identifiée par le package
+              <code>com.tabulo.tabulo</code>.
+            </li>
+            <li>
+              <strong>Responsable du traitement et développeur :</strong>
+              <code>[RACHID EL MZOUGUI]</code> (nom de développeur : <strong>TabuloDev</strong>)
+            </li>
+            <li>
+              <strong>Contact officiel :</strong>
+              <span class="email-chip">tabulo.contact@gmail.com</span>
+            </li>
+            <li>
+              <strong>Modèle économique :</strong> Application gratuite, sans publicité, sans achats intégrés
+              (<em>in-app purchases</em>) et sans abonnement.
+            </li>
+          </ul>
+        </section>
+
+        <section id="public-enfants" aria-labelledby="h-public-enfants">
+          <h2 id="h-public-enfants">2. Public concerné et cadre d’utilisation</h2>
+          <p>
+            Tabulo est conçue pour permettre aux enfants de s’entraîner aux tables de multiplication sous la
+            supervision de leurs parents ou responsables légaux.
+          </p>
+          <ul>
+            <li>Aucune création de compte en ligne ni connexion Internet n’est requise pour utiliser l’application.</li>
+            <li>Aucun lien vers des sites commerciaux, réseaux sociaux ou boutiques tierces n’est intégré au parcours de l’enfant.</li>
+            <li>Les informations relatives à la confidentialité restent également consultables hors connexion directement depuis l’application.</li>
+          </ul>
+        </section>
+
+        <section id="donnees-locales" aria-labelledby="h-donnees-locales">
+          <h2 id="h-donnees-locales">3. Données enregistrées localement dans l’application</h2>
+          <p>
+            Pour assurer la continuité pédagogique entre les séances, l’application Tabulo enregistre uniquement sur la
+            mémoire interne de votre appareil, dans une base de données locale SQLite :
+          </p>
+          <ul>
+            <li>
+              <strong>Profil local :</strong> prénom ou pseudonyme librement saisi lors de la création du profil,
+              identifiant technique local (UUID généré sur l’appareil) et tables de multiplication sélectionnées pour ce profil.
+            </li>
+            <li>
+              <strong>Données de séances :</strong> date et heure locale de la séance, opérations mathématiques posées,
+              réponses saisies et temps de réponse (latence).
+            </li>
+            <li>
+              <strong>Progression calculée :</strong> indicateurs de régularité, de maîtrise et d’automatisation dérivés
+              localement des séances passées.
+            </li>
+          </ul>
+          <p>
+            Ces données servent exclusivement au fonctionnement pédagogique sur l’appareil (adapter les calculs
+            proposés au profil et afficher l’historique et la progression). Tabulo ne demande aucune information civile
+            telle que nom de famille, adresse postale, date de naissance, numéro de téléphone, photo ou géolocalisation.
+          </p>
+        </section>
+
+        <section id="absence-collecte" aria-labelledby="h-absence-collecte">
+          <h2 id="h-absence-collecte">4. Absence de collecte distante, de traceurs et de partage dans l’application</h2>
+          <p>
+            L’application Android Tabulo fonctionne intégralement hors connexion et n’effectue aucune transmission de
+            données vers des serveurs externes :
+          </p>
+          <ul>
+            <li>Aucun serveur distant, compte utilisateur, synchronisation cloud ou base de données externe n’est utilisé par l’application.</li>
+            <li>Aucun SDK publicitaire, outil d’analyse comportementale (<em>analytics</em>), traceur ni rapport d’erreur automatique n’est embarqué dans l’application.</li>
+            <li>Aucune donnée issue de l’application n’est vendue, louée ou transmise à TabuloDev ou à des tiers.</li>
+          </ul>
+        </section>
+
+        <section id="sauvegardes" aria-labelledby="h-sauvegardes">
+          <h2 id="h-sauvegardes">5. Sauvegardes automatiques et transferts Android</h2>
+          <p>
+            La configuration Android de Tabulo désactive les sauvegardes automatiques vers le cloud
+            (<code>android:allowBackup="false"</code> et règles d’exclusion complètes) ainsi que les transferts
+            directs de données entre appareils. Les données enregistrées par l’application restent ainsi cantonnées
+            à l’appareil sur lequel elles ont été créées.
+          </p>
+        </section>
+
+        <section id="hebergement-page" aria-labelledby="h-hebergement-page">
+          <h2 id="h-hebergement-page">6. Pratiques propres à l’hébergement de cette page web (GitHub Pages)</h2>
+          <p>
+            Il convient de distinguer le fonctionnement de <strong>l’application mobile Tabulo</strong> (100&nbsp;% hors
+            connexion, sans aucune connexion réseau ni journalisation d’adresse IP) de la consultation de <strong>la
+            présente page web</strong> sur Internet :
+          </p>
+          <ul>
+            <li>
+              <strong>Absence de traceurs ajoutés par TabuloDev :</strong> cette page statique n’intègre aucun outil de
+              mesure d’audience, aucun script publicitaire ni aucun cookie de suivi déposé par TabuloDev.
+            </li>
+            <li>
+              <strong>Journaux techniques de l’hébergeur (GitHub Pages) :</strong> cette page est hébergée sur
+              <strong>GitHub Pages</strong>, un service exploité par <strong>GitHub, Inc.</strong> Conformément à la
+              documentation officielle de GitHub, lorsqu’un visiteur consulte un site GitHub Pages,
+              <strong>l’adresse IP du visiteur est enregistrée et conservée par GitHub à des fins de sécurité</strong>,
+              que le visiteur soit connecté ou non à un compte GitHub.
+            </li>
+            <li>
+              <strong>Politique de confidentialité de GitHub et transferts internationaux :</strong> le traitement technique effectué par l’hébergeur
+              lors de l’accès à cette page est régi par la
+              <a href="https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement" target="_blank" rel="noopener noreferrer">Déclaration de confidentialité de GitHub (GitHub Privacy Statement)</a>.
+              L’hébergement sur GitHub Pages implique un transfert technique des journaux d’accès vers les États-Unis ;
+              selon sa documentation officielle, <strong>GitHub, Inc.</strong> est certifié au titre du
+              <em>Data Privacy Framework</em> UE–États-Unis (EU-U.S. DPF) et s’appuie également sur les Clauses
+              Contractuelles Types (CCT) de la Commission européenne. Ces journaux techniques concernent uniquement
+              la visite de cette page web et restent totalement indépendants de l’utilisation hors connexion de
+              l’application Tabulo, qui n’effectue aucun transfert de données.
+            </li>
+          </ul>
+        </section>
+
+        <section id="contact" aria-labelledby="h-contact">
+          <h2 id="h-contact">7. Prise de contact volontaire par e-mail</h2>
+          <p>
+            Pour toute question relative à Tabulo ou à la confidentialité, les parents et utilisateurs peuvent contacter
+            TabuloDev à l’adresse <span class="email-chip">tabulo.contact@gmail.com</span>. Dans l’application, l’écran
+            «&nbsp;À propos et confidentialité&nbsp;» permet uniquement de copier cette adresse dans le presse-papiers,
+            sans déclenchement automatique ni envoi de données de l’enfant.
+          </p>
+          <p>
+            En cas d’envoi volontaire d’un courriel de votre part, les données suivantes sont traitées :
+          </p>
+          <ul>
+            <li><strong>Données traitées :</strong> votre adresse électronique, la date et le contenu de votre message (ainsi que les informations que vous choisissez d’y inclure).</li>
+            <li><strong>Finalité :</strong> analyser votre demande, y répondre et assurer le suivi de l’échange ou d’une demande d’exercice de droits.</li>
+            <li><strong>Base juridique :</strong> intérêt légitime de TabuloDev à répondre aux sollicitations des utilisateurs et parents, ou respect d’une obligation légale lorsqu’il s’agit d’une demande relative aux droits RGPD.</li>
+            <li><strong>Destinataires, messagerie et transferts internationaux :</strong> seuls le responsable du traitement (TabuloDev) et le fournisseur de messagerie (Google / Gmail, pour l’adresse <code>tabulo.contact@gmail.com</code>) y ont accès. Le recours à une messagerie Gmail peut impliquer un transfert technique vers les États-Unis ; <strong>Google LLC</strong> est certifié au titre du <em>Data Privacy Framework</em> UE–États-Unis (EU-U.S. DPF). Aucune adresse n’est utilisée à des fins commerciales ni cédée à des tiers.</li>
+            <li><strong>Durée de conservation :</strong> vos échanges par e-mail sont conservés uniquement pendant la durée nécessaire au traitement de votre demande et à son suivi, puis supprimés.</li>
+          </ul>
+        </section>
+
+        <section id="suppression" aria-labelledby="h-suppression">
+          <h2 id="h-suppression">8. Conservation et suppression des données de l’application</h2>
+          <p>
+            TabuloDev ne détenant aucune donnée issue de l’application sur un serveur distant, vous disposez d’un
+            contrôle direct sur l’appareil :
+          </p>
+          <ul>
+            <li>
+              <strong>Suppression d’un profil :</strong> l’écran «&nbsp;Gérer les profils&nbsp;» permet de supprimer
+              un profil à tout moment, effaçant l’ensemble des séances et résultats associés dans la base locale.
+            </li>
+            <li>
+              <strong>Suppression complète :</strong> la désinstallation de Tabulo supprime l’application et l’ensemble
+              de son stockage local sur l’appareil.
+            </li>
+          </ul>
+        </section>
+
+        <section id="droits" aria-labelledby="h-droits">
+          <h2 id="h-droits">9. Application du RGPD et droits des personnes</h2>
+          <p>
+            TabuloDev conçoit Tabulo selon le principe de minimisation et de protection des données dès la conception :
+            les données d’entraînement restent sous votre maîtrise exclusive sur votre appareil, tandis que les échanges
+            volontaires par courriel et la consultation de la présente page web font l’objet des informations de
+            transparence prévues par le Règlement général sur la protection des données (RGPD) et la loi Informatique
+            et Libertés.
+          </p>
+          <p>
+            Vous disposez notamment des droits d’accès, de rectification, d’effacement, de limitation et d’opposition :
+          </p>
+          <ul>
+            <li>
+              <strong>Pour les données locales de l’application :</strong> directement depuis l’appareil via la gestion
+              ou la suppression des profils ou la désinstallation de l’application.
+            </li>
+            <li>
+              <strong>Pour vos correspondances par e-mail :</strong> en écrivant à
+              <span class="email-chip">tabulo.contact@gmail.com</span>.
+            </li>
+          </ul>
+          <p>
+            Vous disposez également du droit d’introduire une réclamation auprès de l’autorité de contrôle compétente,
+            notamment la CNIL en France :
+            <a href="https://www.cnil.fr" target="_blank" rel="noopener noreferrer">https://www.cnil.fr</a>.
+          </p>
+        </section>
+
+        <section id="modifications" aria-labelledby="h-modifications">
+          <h2 id="h-modifications">10. Modifications de cette politique</h2>
+          <p>
+            En cas d’évolution des pratiques de confidentialité de Tabulo ou du présent site, cette page sera mise à
+            jour avec une nouvelle date de révision.
+          </p>
+        </section>
+
+        <section id="mentions-hebergement" aria-labelledby="h-mentions-hebergement">
+          <h2 id="h-mentions-hebergement">11. Mentions d’hébergement du site (cadre distinct des mentions légales)</h2>
+          <p>
+            La présente page constitue la politique de confidentialité publique de l’application Tabulo, distincte des
+            éventuelles obligations relatives aux mentions légales applicables aux sites internet en France (loi
+            n°&nbsp;2004-575 pour la confiance dans l’économie numérique — LCEN).
+          </p>
+          <ul class="info-list">
+            <li><strong>Éditeur et responsable du traitement :</strong> entité ou personne identifiée à la section 1 (nom de développeur : TabuloDev) — Contact : <span class="email-chip">tabulo.contact@gmail.com</span></li>
+            <li>
+              <strong>Hébergeur technique :</strong> GitHub, Inc. (service GitHub Pages) —
+              88 Colin P. Kelly Jr. St., San Francisco, CA 94107, États-Unis —
+              Téléphone : +1&nbsp;877&nbsp;448&nbsp;4820.
+            </li>
+          </ul>
+        </section>
+      </main>
+
+      <footer class="doc-footer">
+        <p><strong>Tabulo</strong> (<code>com.tabulo.tabulo</code>) — Développé par <strong>TabuloDev</strong></p>
+        <p>URL publique de référence : <a href="https://tabulodev.github.io/tabulo-privacy/">https://tabulodev.github.io/tabulo-privacy/</a></p>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>
